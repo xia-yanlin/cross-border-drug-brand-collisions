@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ISO IDMP conceptual projection template",
+  "description": "Local mapping template for medicinal product (ISO 11615), pharmaceutical product (ISO 11616), substance (ISO 11238) and dosage form/route (ISO 11239).",
+  "type": "object",
+  "properties": {
+    "medicinal_product_id": {
+      "type": "string"
+    },
+    "pharmaceutical_product_id": {
+      "type": "string"
+    },
+    "substance_identifiers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "country": {
+      "type": "string"
+    },
+    "dosage_form": {
+      "type": "string"
+    },
+    "route": {
+      "type": "string"
+    }
+  }
+}

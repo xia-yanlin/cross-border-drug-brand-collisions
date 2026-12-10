@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FHIR R4 Medication projection template",
+  "description": "Local projection to populate and validate against the HL7 FHIR R4 Medication profile.",
+  "type": "object",
+  "required": [
+    "resourceType"
+  ],
+  "properties": {
+    "resourceType": {
+      "const": "Medication"
+    },
+    "identifier": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "code": {
+      "type": "object"
+    },
+    "form": {
+      "type": "object"
+    },
+    "ingredient": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

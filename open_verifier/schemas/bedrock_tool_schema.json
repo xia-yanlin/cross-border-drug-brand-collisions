@@ -1,0 +1,73 @@
+{
+  "tools": [
+    {
+      "toolSpec": {
+        "name": "verify_drug_identity",
+        "description": "Gate any brand-based medicine advice. Follow the action and clarifying questions. ALLOW_LOCAL_IDENTITY_ONLY permits reporting the verified local UNII set only.",
+        "inputSchema": {
+          "json": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "brand": {
+                "type": "string",
+                "description": "Full medicine brand as printed, including suffixes."
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Country of the physical pack as ISO-2, ISO-3 or a country name. Use null if unknown."
+              }
+            },
+            "required": [
+              "brand"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "toolSpec": {
+        "name": "check_cross_market_collisions",
+        "description": "Find cross-border brand collision records by brand and optional market. Read the scope and QC status for each record.",
+        "inputSchema": {
+          "json": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "brand": {
+                "type": "string",
+                "description": "Full medicine brand as printed, including suffixes."
+              },
+              "country": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Country of the physical pack as ISO-2, ISO-3 or a country name. Use null if unknown."
+              }
+            },
+            "required": [
+              "brand"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "toolSpec": {
+        "name": "list_supported_markets",
+        "description": "List ISO country codes in the locally mounted drug registry.",
+        "inputSchema": {
+          "json": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}
