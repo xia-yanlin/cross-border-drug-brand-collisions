@@ -1,4 +1,4 @@
-﻿"""Screen one brand and physical-pack country using a local immutable index."""
+"""Screen one brand and physical-pack country using a local immutable index."""
 import argparse
 import json
 import sys

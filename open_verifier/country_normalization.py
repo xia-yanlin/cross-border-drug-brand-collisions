@@ -1,4 +1,4 @@
-﻿"""Resolve a physical-pack country independently of mounted index coverage."""
+"""Resolve a physical-pack country independently of mounted index coverage."""
 import json
 from pathlib import Path
 import unicodedata
