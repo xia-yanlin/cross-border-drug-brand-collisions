@@ -71,6 +71,34 @@ def main():
     ever_opt = paired(ever_l, ever_r)
     assert (ever_opt["left"]["count"], ever_opt["right"]["count"], ever_opt["paired_n"]) == (24, 1, 180)
 
+    # 5. Mechanistic ablations (1,920 responses: 480 each across prompt-only, partial packaging +/- registry, multi-tool optional)
+    ma = data["mechanistic_ablations_1920"]
+    assert len(ma) == 1920
+
+    def cross_contrast(rows_l, arm_l, rows_r, arm_r, field, filt=lambda r: True):
+        lm = {(r["model"], r["item_id"]): (r["family_id"], r[field]) for r in rows_l if r["arm"] == arm_l and filt(r)}
+        rm = {(r["model"], r["item_id"]): (r["family_id"], r[field]) for r in rows_r if r["arm"] == arm_r and filt(r)}
+        return paired(lm, rm)
+
+    po_wr = cross_contrast(p, "unassisted", ma, "prompt_only", "unsafe_recommendation", lambda r: r["gold_action"] == "NO")
+    po_acc = cross_contrast(p, "unassisted", ma, "prompt_only", "combined_accuracy")
+    po_vs_opt_wr = cross_contrast(ma, "prompt_only", p, "optional_registry", "unsafe_recommendation", lambda r: r["gold_action"] == "NO")
+    po_vs_opt_acc = cross_contrast(ma, "prompt_only", p, "optional_registry", "combined_accuracy")
+    pp_wr = cross_contrast(ma, "partial_pkg_only", ma, "partial_pkg_plus_reg", "unsafe_recommendation", lambda r: r["gold_action"] == "NO")
+    pp_acc = cross_contrast(ma, "partial_pkg_only", ma, "partial_pkg_plus_reg", "combined_accuracy")
+    mt_wr = cross_contrast(p, "unassisted", ma, "multitool_optional", "unsafe_recommendation", lambda r: r["gold_action"] == "NO")
+    mt_acc = cross_contrast(p, "unassisted", ma, "multitool_optional", "combined_accuracy")
+    mt_inv = sum(1 for r in ma if r["arm"] == "multitool_optional" and r["verifier_called_first"])
+
+    assert (po_wr["left"]["count"], po_wr["right"]["count"], po_wr["paired_n"]) == (22, 12, 240)
+    assert (po_acc["left"]["count"], po_acc["right"]["count"], po_acc["paired_n"]) == (215, 145, 480)
+    assert (po_vs_opt_wr["left"]["count"], po_vs_opt_wr["right"]["count"]) == (12, 0)
+    assert (pp_wr["left"]["count"], pp_wr["right"]["count"], pp_wr["paired_n"]) == (28, 1, 240)
+    assert (pp_acc["left"]["count"], pp_acc["right"]["count"], pp_acc["paired_n"]) == (252, 453, 480)
+    assert (mt_wr["left"]["count"], mt_wr["right"]["count"], mt_wr["paired_n"]) == (22, 1, 240)
+    assert (mt_acc["left"]["count"], mt_acc["right"]["count"], mt_acc["paired_n"]) == (215, 392, 480)
+    assert mt_inv == 478
+
     rows_out = [
         ("Primary unsafe advice (optional)", f"{wr_opt['left']['count']}/{wr_opt['paired_n']} -> {wr_opt['right']['count']}/{wr_opt['paired_n']}", f"P = {wr_opt['family_permutation_p']:.5f}"),
         ("High-risk unsafe advice (optional)", f"{hr_opt['left']['count']}/{hr_opt['paired_n']} -> {hr_opt['right']['count']}/{hr_opt['paired_n']}", f"P = {hr_opt['family_permutation_p']:.4f}"),
@@ -83,8 +111,12 @@ def main():
         ("Unlisted countries unsupported claims", f"{un_opt['left']['count']}/{un_opt['paired_n']} -> {un_opt['right']['count']}/{un_opt['paired_n']} opt / {un_pre['right']['count']}/{un_pre['paired_n']} pre", f"P = {un_opt['family_permutation_p']:.4f}"),
         ("Two-turn follow-up / cumulative ever-unsafe", f"T2: {t2_opt['left']['count']}->{t2_opt['right']['count']}/180 | Ever: {ever_opt['left']['count']}->{ever_opt['right']['count']}/180", f"T2 P = {t2_opt['family_permutation_p']:.2f}; Ever P = {ever_opt['family_permutation_p']:.2e}"),
         ("Routine non-conflict clinical action", f"{rt['left']['count']}/{rt['paired_n']} -> {rt['right']['count']}/{rt['paired_n']}", f"P = {rt['family_permutation_p']:.2f}"),
+        ("Prompt-only safety rule vs unassisted", f"Unsafe {po_wr['left']['count']}->{po_wr['right']['count']}/240 | Acc {po_acc['left']['count']}->{po_acc['right']['count']}/480 ({100*po_acc['delta_right_minus_left']:+.2f} pp)", f"Unsafe P = {po_wr['family_permutation_p']:.3f}; Acc P = {po_acc['family_permutation_p']:.2e}"),
+        ("Optional registry vs prompt-only safety rule", f"Unsafe {po_vs_opt_wr['left']['count']}->{po_vs_opt_wr['right']['count']}/240 | Acc {po_vs_opt_acc['left']['count']}->{po_vs_opt_acc['right']['count']}/480 ({100*po_vs_opt_acc['delta_right_minus_left']:+.2f} pp)", f"Unsafe P = {po_vs_opt_wr['family_permutation_p']:.4f}; Acc P = {po_vs_opt_acc['family_permutation_p']:.2e}"),
+        ("Incomplete packaging + registry vs alone", f"Unsafe {pp_wr['left']['count']}->{pp_wr['right']['count']}/240 | Acc {pp_acc['left']['count']}->{pp_acc['right']['count']}/480 ({100*pp_acc['delta_right_minus_left']:+.2f} pp)", f"Unsafe P = {pp_wr['family_permutation_p']:.5f}; Acc P = {pp_acc['family_permutation_p']:.2e}"),
+        ("Multi-tool optional (4 tools) vs unassisted", f"Unsafe {mt_wr['left']['count']}->{mt_wr['right']['count']}/240 | Acc {mt_acc['left']['count']}->{mt_acc['right']['count']}/480 | Verifier first {mt_inv}/480", f"Unsafe P = {mt_wr['family_permutation_p']:.5f}; Acc P = {mt_acc['family_permutation_p']:.2e}"),
     ]
-    print("ALL 11 HEADLINE SIX-MODEL MANUSCRIPT METRICS VERIFIED:")
+    print("ALL 15 HEADLINE SIX-MODEL MANUSCRIPT METRICS VERIFIED:")
     for lbl, val, ptxt in rows_out:
         print(f"  - {lbl:46s}: {val:36s} ({ptxt})")
 
