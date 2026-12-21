@@ -3,7 +3,7 @@
 Core software, interoperability templates, synthetic clinical vignettes and six-model statistical verification code accompanying the Article:
 
 > **Cross-border drug brand collisions mislead language models giving medication advice**  
-> Songnian Lu, Xingjiao Wu\*, Mingyang Huang, Xiaohui Hou, Mengcen Qian, Xiangyu Li, Yingbin Zheng, Jianyang Li, Honglin Li & Liang He
+> Songnian Lu, Xingjiao Wu\*, Mingyang Huang, Xiaohui Hou, Mengcen Qian, Xiangyu Li, Yingbin Zheng, Jianyang Li & Liang He
 
 ## Repository contents
 
