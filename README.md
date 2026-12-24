@@ -1,9 +1,9 @@
-# Cross-border drug brand collisions: national registry verifier and statistical verification
+# Cross-border drug brand collisions: national drug-catalogue verifier and statistical verification
 
 Core software, interoperability templates, synthetic clinical vignettes and six-model statistical verification code accompanying the Article:
 
 > **Cross-border drug brand collisions mislead language models giving medication advice**  
-> Songnian Lu, Xingjiao Wu\*, Mingyang Huang, Xiaohui Hou, Mengcen Qian, Xiangyu Li, Yingbin Zheng, Jianyang Li & Liang He
+> Songnian Lu, Xingjiao Wu\* (`xjwu@pharm.ecnu.edu.cn`), Mingyang Huang, Xiaohui Hou, Mengcen Qian, Xiangyu Li, Yingbin Zheng, Jianyang Li & Liang He
 
 ## Repository contents
 
@@ -12,7 +12,7 @@ Core software, interoperability templates, synthetic clinical vignettes and six-
 | `open_verifier/` | Deterministic local drug-identity verifier, conservative identity gate, country-name normalization, provider tool schemas and MCP (`2025-11-25`) stdio server (Python standard library only) |
 | `interoperability/` | FHIR R4 medication-mapping and ISO 11615–11616 (IDMP) projection schemas |
 | `analysis/` | Brand-family-clustered permutation test, whole-brand-family percentile bootstrap, exact Clopper–Pearson confidence intervals and McNemar tests |
-| `benchmark/` | All 80 synthetic clinical vignettes (`vignettes_80.json`) and compact six-model coded binary outcome ledger (`six_model_coded_outcomes.json`, covering primary, packaging, boundary stress-test and mechanistic-ablation evaluations) |
+| `benchmark/` | All 80 synthetic clinical vignettes (`vignettes_80.json`) and compact six-model coded binary outcome ledger (`six_model_coded_outcomes.json`, containing 5,712 coded records across primary [1,440], paired packaging [960], local-language [432], unindexed-country [180], two-turn [540], routine [240] and mechanistic-experiment [1,920] evaluations) |
 | `scripts/` | Synthetic demo SQLite builder (`make_demo_index.py`) and one-command six-model headline verification (`verify_headline_metrics.py`, verifying all 15 primary, stress-test and mechanistic-ablation endpoints) |
 | `tests/` | Unit tests for the verifier and statistical inference engine |
 | `docs/LICENSES.md` | Software licence (MIT) and third-party regulatory data boundaries |
@@ -44,7 +44,7 @@ python -B -m open_verifier.verify_drug_identity DEMO-MULTI --country US --db out
 
 ## Scope and limitations
 
-- `scripts/verify_headline_metrics.py` recomputes all primary six-model clinical proportions, paired percentage-point changes, exact McNemar *P* values and brand-family-clustered permutation *P* values from the coded response ledger; it does not re-query proprietary LLM APIs or re-run live expert adjudication.
+- `scripts/verify_headline_metrics.py` recomputes all 15 primary, stress-test and mechanistic-experiment six-model clinical proportions, paired percentage-point changes, exact McNemar *P* values and brand-family-clustered permutation *P* values from the coded response ledger; it does not bundle raw free-text transcripts, re-query proprietary LLM APIs or re-run live expert adjudication.
 - The verifier performs **product-identity screening only**; confirming local formulation identity does not validate clinical suitability or replace checking the physical medicine package.
 
 ## Licence
